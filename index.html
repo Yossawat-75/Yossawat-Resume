@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Yossawat Siriwattananon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            /* สีน้ำเงินเข้ม */
+            --accent-color: #3498db;
+            /* สีฟ้าเน้น */
+            --text-color: #333;
+            --light-bg: #f4f6f7;
+            --white: #ffffff;
+            --special-color: #27ae60;
+            /* สีเขียวสำหรับ Full Stack เพื่อให้โดดเด่น */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #e0e0e0;
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* Sidebar Section */
+        .sidebar {
+            width: 35%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 40px 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 300;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .contact-item span {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .section-title-sidebar {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            border-radius: 5px;
+        }
+
+        .interests-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* Main Content Section */
+        .main-content {
+            width: 65%;
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #eee;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .item-date {
+            font-size: 12px;
+            color: #888;
+            background: #eee;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .item-subtitle {
+            font-size: 14px;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .item-description {
+            font-size: 14px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .strength-item {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .strength-item h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .strength-item p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar,
+            .main-content {
+                width: 100%;
+            }
+
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+
+            <div class="profile-img">
+                <img src="my-photo.jpg" alt="profile">
+            </div>
+
+            <h1>ยศวรรธน์ ศิริวัฒนานนท์</h1>
+            <h2>Programmer / Intern</h2>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span> 095-317-5811
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span> yossawat.siriwattananon@gmail.com
+                </div>
+                <div class="contact-item">
+                    <span>📍</span> ปทุมธานี, ไทย
+                </div>
+                <div class="contact-item">
+                    <span>🎂</span> 19 ก.พ. 2548 (21 ปี)
+                </div>
+            </div>
+
+            <h3 class="section-title-sidebar">ทักษะไอที</h3>
+            <div class="skill-item">
+                <div class="skill-name"><span>HTML / CSS / JS</span> <span>กลาง</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name"><span>Python / PHP / Java</span> <span>กลาง</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 70%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name"><span>MySQL / PostgreSQL</span> <span>กลาง</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name"><span>C/C++</span> <span>ต้น</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%;"></div>
+                </div>
+            </div>
+
+            <br>
+            <h3 class="section-title-sidebar">ภาษา</h3>
+            <div class="skill-item">
+                <div class="skill-name"><span>ภาษาอังกฤษ</span> <span>ดี</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+            </div>
+
+            <br>
+            <h3 class="section-title-sidebar">ความสนใจ</h3>
+            <div class="interests-tags">
+                <span class="tag">E-Sports</span>
+                <span class="tag">ฟุตบอล</span>
+                <span class="tag">จักรยาน</span>
+                <span class="tag">เทคโนโลยี</span>
+            </div>
+
+            <br>
+            <h3 class="section-title-sidebar">ตำแหน่งที่สนใจฝึกงาน</h3>
+            <div class="interests-tags">
+                <span class="tag" style="background: var(--special-color); color: white;">Full Stack Developer</span>
+                <span class="tag" style="background: var(--accent-color); color: white;">Frontend Developer</span>
+                <span class="tag" style="background: var(--accent-color); color: white;">Backend Developer</span>
+                <span class="tag" style="background: var(--accent-color); color: white;">Mobile Developer</span>
+                <span class="tag" style="background: var(--accent-color); color: white;">UX/UI Design</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h3 class="section-title">แนวนโยบายส่วนบุคคล</h3>
+                <p class="item-description">
+                    นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มุ่งมั่นและหลงใหลในสายงานเทคโนโลยี มีความรับผิดชอบสูง มีวินัย
+                    และชอบความท้าทาย พร้อมใช้ทักษะการวิเคราะห์และการทำงานเป็นทีมมาพัฒนาองค์กรอย่างเต็มที่
+                </p>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">การศึกษา</h3>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</div>
+                        <div class="item-date">จบ 2569</div>
+                    </div>
+                    <div class="item-subtitle">ปริญญาตรี วิทยาศาสตร์บัณฑิต (วิทยาการคอมพิวเตอร์)</div>
+                    <div class="item-description">GPA: 2.66</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title">โรงเรียนหอวัง ปทุมธานี</div>
+                        <div class="item-date">จบ 2564</div>
+                    </div>
+                    <div class="item-subtitle">แผนการเรียน วิทย์-คณิต</div>
+                    <div class="item-description">GPA: 3.85</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">ประสบการณ์ทำงาน</h3>
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title">พนักงานขาย (Part-time)</div>
+                        <div class="item-date">เม.ย. 68 - ปัจจุบัน</div>
+                    </div>
+                    <div class="item-subtitle">บริษัท เค.พี.บี. มาร์เก็ตติ้ง จำกัด</div>
+                    <div class="item-description">
+                        • ฝึกฝนทักษะการสื่อสารและการประสานงานกับลูกค้า<br>
+                        • ทำงานเป็นทีมอย่างมีระบบและรับผิดชอบหน้าที่อย่างเคร่งครัด<br>
+                        • เรียนรู้การแก้ไขปัญหาเฉพาะหน้าและการปรับตัวในสถานการณ์กดดัน
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">โปรเจกต์ (Projects)</h3>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title">Fullstack Web Application (RMUTT Project)</div>
+                        <div class="item-date">2025</div>
+                    </div>
+                    <div class="item-subtitle">Node.js / Express / MySQL</div>
+                    <div class="item-description">
+                        • พัฒนาเว็บแอปพลิเคชันแบบ Fullstack สำหรับค้นหาและจัดการข้อมูล<br>
+                        • ออกแบบ REST API (GET, POST, PUT, DELETE)<br>
+                        • เชื่อมต่อฐานข้อมูล MySQL และจัดการข้อมูลแบบ CRUD
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title">Cafora (Senior Project)</div>
+                        <div class="item-date">2026</div>
+                    </div>
+                    <div class="item-subtitle">Fullstack / Database / AI</div>
+                    <div class="item-description">
+                        • พัฒนาเว็บแอปพลิเคชันค้นหาและแนะนำคาเฟ่โดยใช้ AI<br>
+                        • ออกแบบระบบแบบครบวงจร (End-to-End Development)<br>
+                        • เน้นการแก้ปัญหาด้วยเทคโนโลยีใหม่ๆ และการทำงานเป็นทีม
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item-header">
+                        <div class="item-title">GearSense System</div>
+                        <div class="item-date">2025</div>
+                    </div>
+                    <div class="item-subtitle">IoT / Data Processing</div>
+                    <div class="item-description">
+                        • ระบบวิเคราะห์ข้อมูลจาก sensor (แนว IoT)<br>
+                        • ประมวลผลและแสดงผลข้อมูลแบบ real-time
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">จุดแข็งและคุณสมบัติ</h3>
+                <div class="strengths-grid">
+                    <div class="strength-item">
+                        <h4>🎯 รับผิดชอบสูง</h4>
+                        <p>รู้จักบทบาทหน้าที่ และเป็นคนที่องค์กรไว้วางใจได้</p>
+                    </div>
+                    <div class="strength-item">
+                        <h4>⚡ ปรับตัวเก่ง</h4>
+                        <p>รับมือกับแรงกดดันและสถานการณ์ที่เปลี่ยนแปลงได้ดี</p>
+                    </div>
+                    <div class="strength-item">
+                        <h4>🧠 คิดเชิงกลยุทธ์</h4>
+                        <p>วิเคราะห์สถานการณ์และตัดสินใจได้เร็วจากประสบการณ์ E-Sports</p>
+                    </div>
+                    <div class="strength-item">
+                        <h4>🤝 ทำงานเป็นทีม</h4>
+                        <p>ให้ความร่วมมือ เปิดใจรับฟัง และสร้างบรรยากาศการทำงานที่ดี</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
